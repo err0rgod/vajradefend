@@ -17,7 +17,7 @@ services:
       - key: RESEND_API_KEY
         sync: false
       - key: TO_EMAIL
-        value: nirbhay.bin@gmail.com
+        sync: false
       - key: FROM_EMAIL
         value: VajraDefend <onboarding@resend.dev>
       - key: ALLOWED_ORIGIN

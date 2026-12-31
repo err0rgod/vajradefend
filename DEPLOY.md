@@ -11,14 +11,20 @@ GitHub repo: <https://github.com/err0rgod/vajradefend> (branch `main`).
 | `vajradefend` | `srv-dcr81qp42hec73depcag` | Static Site | https://vajradefend.onrender.com | `site/` |
 | `vajradefend-contact` | `srv-dcr81snlk1mc738hnn10` | Web Service (Node, free, oregon) | https://vajradefend-contact.onrender.com | `contact-api/` |
 
+**Contact form status:** the API is live, but email delivery is **not connected**.
+No Resend key or recipient inbox is stored on the service right now, so submissions
+return `503` ("The contact form is not connected yet"). See
+[Connect the contact form](#connect-the-contact-form) to finish it with the owner's
+own Resend account.
+
 `site/config.js` points the form at the contact service:
 
 ```js
 window.VD_CONFIG = { contactApi: "https://vajradefend-contact.onrender.com/" };
 ```
 
-Both services auto-deploy on every push to `main`. A push that only changes
-`contact-api/` still triggers the static site (and vice versa), which is harmless.
+Both services auto-deploy on pushes to `main`: the static site on any change, the
+contact API when files under `contact-api/` change.
 
 ## Contact service settings
 
@@ -33,24 +39,33 @@ Both services auto-deploy on every push to `main`. A push that only changes
 
 Environment variables (Render dashboard > `vajradefend-contact` > Environment):
 
-| Key | Value | Notes |
+| Key | Current value | Notes |
 | --- | --- | --- |
-| `RESEND_API_KEY` | `re_...` (secret) | Resend API key with send permission |
-| `TO_EMAIL` | `nirbhay.bin@gmail.com` | Inbox that receives enquiries; comma-separated list allowed |
-| `FROM_EMAIL` | `VajraDefend <onboarding@resend.dev>` | Resend test sender; delivers only to the Resend account's own address |
+| `RESEND_API_KEY` | *(not set)* | Secret key from the owner's own Resend account, with send permission |
+| `TO_EMAIL` | *(not set)* | Inbox that receives enquiries; comma-separated list allowed |
+| `FROM_EMAIL` | `VajraDefend <onboarding@resend.dev>` | Resend test sender; only delivers to the Resend account owner's address |
 | `ALLOWED_ORIGIN` | `https://vajradefend.onrender.com` | Comma-separated list of allowed site origins |
 | `RATE_LIMIT_MAX` | `8` (default) | Submissions per IP per 10 minutes |
 
-To make the form email a different mailbox or send from a branded address:
+### Connect the contact form
 
-1. Verify a domain in Resend (e.g. `vajradefend.com`) and set `FROM_EMAIL` to an address on it
-   (e.g. `VajraDefend <contact@vajradefend.com>`), then set `TO_EMAIL` to any inbox.
-2. Save the variables in Render. The service restarts automatically.
+1. Create a [Resend](https://resend.com) account for VajraDefend (or use the owner's
+   existing one) and create an API key with send permission.
+2. In Render, open `vajradefend-contact` > Environment and set `RESEND_API_KEY` and
+   `TO_EMAIL` (the owner's inbox). For real use, verify a domain in Resend (e.g.
+   `vajradefend.com`) and set `FROM_EMAIL` to an address on it, such as
+   `VajraDefend <contact@vajradefend.com>`. The default `onboarding@resend.dev`
+   sender only delivers to the Resend account owner's own address.
+3. Save and let the service redeploy, then check
+   `https://vajradefend-contact.onrender.com/health` returns `"configured":true`.
+   If you change variables through the Render API instead of the dashboard,
+   trigger a deploy afterwards (`render deploys create srv-dcr81snlk1mc738hnn10 --confirm`);
+   a plain restart may keep the old environment.
 
 Endpoints on `vajradefend-contact`:
 
-- `GET /` or `GET /health` -> `{"ok":true,"service":"vajradefend-contact","configured":true}` (also wakes a sleeping free instance)
-- `POST /` -> JSON body `{name, email, service, message, website}` -> `{"ok":true}`
+- `GET /` or `GET /health` -> `{"ok":true,"service":"vajradefend-contact","configured":false}` until `RESEND_API_KEY` and `TO_EMAIL` are set (also wakes a sleeping free instance)
+- `POST /` -> JSON body `{name, email, service, message, website}` -> `{"ok":true}` when configured, `503` when not
 - `OPTIONS /` -> CORS preflight for the allowed origin
 
 Free web services sleep after 15 minutes without traffic; the first request after that
@@ -93,8 +108,8 @@ render services create --name vajradefend-contact --type web_service \
   --root-directory contact-api --runtime node \
   --build-command "npm install --omit=dev" --start-command "node server.mjs" \
   --health-check-path /health --plan free --region oregon \
-  --env-var "RESEND_API_KEY=re_..." \
-  --env-var "TO_EMAIL=nirbhay.bin@gmail.com" \
+  --env-var "RESEND_API_KEY=re_YOUR_OWN_KEY" \
+  --env-var "TO_EMAIL=owner@example.com" \
   --env-var "FROM_EMAIL=VajraDefend <onboarding@resend.dev>" \
   --env-var "ALLOWED_ORIGIN=https://vajradefend.onrender.com" \
   --confirm --output json
@@ -109,7 +124,8 @@ In Render: `vajradefend` > Settings > Custom Domains > add `www.vajradefend.com`
 
 ## Still to fill in
 
-- Replace the placeholder Resend test sender (`onboarding@resend.dev`) with a verified
-  domain address, and confirm the inbox that should receive enquiries (`TO_EMAIL`).
-- Add real contact details or extra pages when available. The form currently emails
-  the address in `TO_EMAIL`; no address is shown publicly on the site.
+- Connect email delivery with the owner's own Resend account: set `RESEND_API_KEY`
+  and `TO_EMAIL`, and replace the test sender (`onboarding@resend.dev`) with an
+  address on a verified domain.
+- Add real contact details or extra pages when available. No contact address is
+  shown publicly on the site; the form emails the address in `TO_EMAIL`.

@@ -20,8 +20,9 @@ DEPLOY.md              How it is deployed and how to change email/domain setting
 
 The form on the site POSTs JSON (`name`, `email`, `service`, `message`, plus a hidden
 `website` honeypot field) to the Render contact service, which sends the enquiry by
-email through [Resend](https://resend.com). See [DEPLOY.md](DEPLOY.md) for details,
-environment variables and redeployment steps.
+email through [Resend](https://resend.com). Email delivery is not connected yet: add
+`RESEND_API_KEY` and `TO_EMAIL` on the Render service to switch it on (see
+[DEPLOY.md](DEPLOY.md) for details, environment variables and redeployment steps).
 
 ## Local preview
 
