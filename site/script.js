@@ -67,53 +67,46 @@
     });
   }
 
-  // Contact form
+  // Contact form — opens the visitor's email app with the message addressed to
+  // the inbox configured in config.js. No backend is required.
   var form = doc.getElementById("contact-form");
   var status = doc.getElementById("form-status");
   if (!form || !status) return;
-  var api = String((window.VD_CONFIG || {}).contactApi || "").trim();
-  var button = form.querySelector('button[type="submit"]');
-  var buttonLabel = button ? button.querySelector(".btn-label") : null;
-  var woke = false;
+  var inbox = String((window.VD_CONFIG || {}).contactEmail || "vajradefend@gmail.com").trim();
 
   function say(msg, cls) { status.textContent = msg; status.className = cls || ""; }
-
-  // Render's free web services sleep when idle. Wake the contact API as soon as
-  // someone starts filling in the form, so the first message is not delayed.
-  function wake() {
-    if (!api || woke) return;
-    woke = true;
-    fetch(api, { method: "GET", cache: "no-store" }).catch(function () {});
-  }
-  form.addEventListener("focusin", wake);
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var d = Object.fromEntries(new FormData(form).entries());
-    if (!String(d.name || "").trim() || !/^\S+@\S+\.\S+$/.test(String(d.email || "")) || !String(d.message || "").trim()) {
+    var name = String(d.name || "").trim();
+    var email = String(d.email || "").trim();
+    var service = String(d.service || "General enquiry").trim();
+    var message = String(d.message || "").trim().replace(/\r?\n/g, "\r\n");
+    if (!name || !/^\S+@\S+\.\S+$/.test(email) || !message) {
       say("Please enter your name, a valid email and a message.", "err");
       return;
     }
-    if (!api) { say("The contact form is not connected yet. Please check back soon.", "err"); return; }
-    say("Sending...");
-    form.setAttribute("aria-busy", "true");
-    if (button) button.disabled = true;
-    if (buttonLabel) buttonLabel.textContent = "Sending...";
-    function done(msg, cls) {
-      form.removeAttribute("aria-busy");
-      say(msg, cls);
-      if (button) button.disabled = false;
-      if (buttonLabel) buttonLabel.textContent = "Send message";
+    if (!inbox) {
+      say("Email is not configured yet. Please try again soon.", "err");
+      return;
     }
-    fetch(api, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
-      .then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (data) {
-          if (!r.ok) throw new Error((data && data.error) || "Could not send your message. Please try again.");
-        });
-      })
-      .then(function () { form.reset(); done("Message sent. We will reply by email.", "ok"); })
-      .catch(function (err) {
-        done((err && err.message) || "Could not send your message. Please try again.", "err");
-      });
+    var subject = ("VajraDefend enquiry: " + service + " - " + name).replace(/[\r\n]+/g, " ").slice(0, 180);
+    var body = [
+      "Name: " + name,
+      "Email: " + email,
+      "Service: " + service,
+      "",
+      "Message:",
+      message,
+      "",
+      "--",
+      "Sent from the VajraDefend website contact form."
+    ].join("\r\n");
+    var href = "mailto:" + inbox +
+      "?subject=" + encodeURIComponent(subject) +
+      "&body=" + encodeURIComponent(body);
+    say("Your email app should now be open with the message ready to send. If nothing opened, email us directly at " + inbox + ".", "ok");
+    window.location.href = href;
   });
 })();

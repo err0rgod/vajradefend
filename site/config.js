@@ -1,2 +1,2 @@
-// contactApi points at the VajraDefend contact service deployed on Render (see DEPLOY.md).
-window.VD_CONFIG = { contactApi: "https://vajradefend-contact.onrender.com/" };
+// Destination inbox for the website contact form and direct email links (see DEPLOY.md).
+window.VD_CONFIG = { contactEmail: "vajradefend@gmail.com" };

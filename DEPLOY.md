@@ -1,7 +1,9 @@
 # Deploying VajraDefend on Render
 
-Everything runs on [Render](https://render.com): the website is a **Static Site** and
-the contact form is a small **Node Web Service**. No servers, buckets or AWS resources.
+VajraDefend runs on [Render](https://render.com) with no AWS resources. The website is a
+**Static Site**; the contact form uses a **`mailto:`** link to `vajradefend@gmail.com`,
+so no contact backend or API key is needed.
+
 GitHub repo: <https://github.com/err0rgod/vajradefend> (branch `main`).
 
 ## Live services
@@ -11,66 +13,39 @@ GitHub repo: <https://github.com/err0rgod/vajradefend> (branch `main`).
 | `vajradefend` | `srv-dcr81qp42hec73depcag` | Static Site | https://vajradefend.onrender.com | `site/` |
 | `vajradefend-contact` | `srv-dcr81snlk1mc738hnn10` | Web Service (Node, free, oregon) | https://vajradefend-contact.onrender.com | `contact-api/` |
 
-**Contact form status:** the API is live, but email delivery is **not connected**.
-No Resend key or recipient inbox is stored on the service right now, so submissions
-return `503` ("The contact form is not connected yet"). See
-[Connect the contact form](#connect-the-contact-form) to finish it with the owner's
-own Resend account.
-
-`site/config.js` points the form at the contact service:
-
-```js
-window.VD_CONFIG = { contactApi: "https://vajradefend-contact.onrender.com/" };
-```
+Only the static site is required. `vajradefend-contact` is an optional backend from an
+earlier iteration; the current site does not call it. It can stay as an unused service
+or be removed with `render services delete srv-dcr81snlk1mc738hnn10 --confirm`.
 
 Both services auto-deploy on pushes to `main`: the static site on any change, the
 contact API when files under `contact-api/` change.
 
-## Contact service settings
+## Contact form and public email
 
-| Setting | Value |
-| --- | --- |
-| Runtime | Node (no npm dependencies) |
-| Root directory | `contact-api` |
-| Build command | `npm install --omit=dev` |
-| Start command | `node server.mjs` |
-| Health check path | `/health` |
-| Plan / region | free / oregon |
+- Public email shown on the site: **vajradefend@gmail.com**
+- The contact inbox for the form is set in `site/config.js`:
 
-Environment variables (Render dashboard > `vajradefend-contact` > Environment):
+```js
+window.VD_CONFIG = { contactEmail: "vajradefend@gmail.com" };
+```
 
-| Key | Current value | Notes |
-| --- | --- | --- |
-| `RESEND_API_KEY` | *(not set)* | Secret key from the owner's own Resend account, with send permission |
-| `TO_EMAIL` | *(not set)* | Inbox that receives enquiries; comma-separated list allowed |
-| `FROM_EMAIL` | `VajraDefend <onboarding@resend.dev>` | Resend test sender; only delivers to the Resend account owner's address |
-| `ALLOWED_ORIGIN` | `https://vajradefend.onrender.com` | Comma-separated list of allowed site origins |
-| `RATE_LIMIT_MAX` | `8` (default) | Submissions per IP per 10 minutes |
+- Direct links (`mailto:vajradefend@gmail.com`) are in `site/index.html`: the "Email us
+  directly" card in the contact section, the form note and the footer.
+- On submit, `site/script.js` validates name, email and message, then opens the
+  visitor's default email app with a pre-filled message:
 
-### Connect the contact form
+```
+mailto:vajradefend@gmail.com?subject=VajraDefend%20enquiry%3A%20<service>%20-%20<name>
+  &body=Name...%0D%0AEmail...%0D%0AService...%0D%0A%0D%0AMessage...%0D%0A
+```
 
-1. Create a [Resend](https://resend.com) account for VajraDefend (or use the owner's
-   existing one) and create an API key with send permission.
-2. In Render, open `vajradefend-contact` > Environment and set `RESEND_API_KEY` and
-   `TO_EMAIL` (the owner's inbox). For real use, verify a domain in Resend (e.g.
-   `vajradefend.com`) and set `FROM_EMAIL` to an address on it, such as
-   `VajraDefend <contact@vajradefend.com>`. The default `onboarding@resend.dev`
-   sender only delivers to the Resend account owner's own address.
-3. Save and let the service redeploy, then check
-   `https://vajradefend-contact.onrender.com/health` returns `"configured":true`.
-   If you change variables through the Render API instead of the dashboard,
-   trigger a deploy afterwards (`render deploys create srv-dcr81snlk1mc738hnn10 --confirm`);
-   a plain restart may keep the old environment.
+The browser hands the message to the visitor's mail client; the site itself does not
+send anything, so there is nothing to configure on Render. The form keeps the entered
+text after opening the mail app and shows a fallback message with the email address in
+case no mail app opens.
 
-Endpoints on `vajradefend-contact`:
-
-- `GET /` or `GET /health` -> `{"ok":true,"service":"vajradefend-contact","configured":false}` until `RESEND_API_KEY` and `TO_EMAIL` are set (also wakes a sleeping free instance)
-- `POST /` -> JSON body `{name, email, service, message, website}` -> `{"ok":true}` when configured, `503` when not
-- `OPTIONS /` -> CORS preflight for the allowed origin
-
-Free web services sleep after 15 minutes without traffic; the first request after that
-can take up to a minute. The site pings the API as soon as a visitor focuses a form
-field so it is awake by the time they press Send. Static sites never sleep.
+If the inbox changes later, update `site/config.js` (form recipient) and the `mailto:`
+links/text in `site/index.html`, then push to `main`.
 
 ## Redeploy / update
 
@@ -78,54 +53,60 @@ Push to `main`, or trigger a deploy manually:
 
 ```bash
 render deploys create srv-dcr81qp42hec73depcag --confirm   # static site
-render deploys create srv-dcr81snlk1mc738hnn10 --confirm   # contact API
-render deploys list srv-dcr81snlk1mc738hnn10
-render logs -r srv-dcr81snlk1mc738hnn10 --limit 50
+render deploys list srv-dcr81qp42hec73depcag
 ```
 
-Find service IDs with `render services`. Useful checks:
+Useful checks:
 
 ```bash
-curl https://vajradefend.onrender.com/
-curl https://vajradefend-contact.onrender.com/health
+curl -I https://vajradefend.onrender.com/
+curl -s https://vajradefend.onrender.com/config.js
+curl -s https://vajradefend.onrender.com/ | grep -o "vajradefend@gmail.com" | head -1
 ```
 
-## Recreating the services from scratch
+## Recreating the static site
 
-Either use the dashboard (**New > Blueprint**, pick this repo, approve `render.yaml`)
-or the Render CLI:
+Use the dashboard (**New > Blueprint**, pick this repo, approve `render.yaml`) or the
+Render CLI:
 
 ```bash
-# Static site
 render services create --name vajradefend --type static_site \
   --repo https://github.com/err0rgod/vajradefend --branch main \
   --build-command "echo VajraDefend static site - no build step needed" \
   --publish-directory site --confirm --output json
-
-# Contact API
-render services create --name vajradefend-contact --type web_service \
-  --repo https://github.com/err0rgod/vajradefend --branch main \
-  --root-directory contact-api --runtime node \
-  --build-command "npm install --omit=dev" --start-command "node server.mjs" \
-  --health-check-path /health --plan free --region oregon \
-  --env-var "RESEND_API_KEY=re_YOUR_OWN_KEY" \
-  --env-var "TO_EMAIL=owner@example.com" \
-  --env-var "FROM_EMAIL=VajraDefend <onboarding@resend.dev>" \
-  --env-var "ALLOWED_ORIGIN=https://vajradefend.onrender.com" \
-  --confirm --output json
 ```
+
+No environment variables, build step or secrets are needed for the website.
 
 ## Custom domain
 
 In Render: `vajradefend` > Settings > Custom Domains > add `www.vajradefend.com` /
-`vajradefend.com`, then create the DNS records Render shows. Add
-`https://www.vajradefend.com,https://vajradefend.com` (comma-separated) to
-`ALLOWED_ORIGIN` on the contact service so the form keeps working from the new domain.
+`vajradefend.com`, then create the DNS records Render shows. The contact form uses
+`mailto:` so it keeps working from any domain without extra CORS settings.
+
+## Optional: contact API service
+
+`contact-api/server.mjs` is a dependency-free Node service that validates submissions,
+rate-limits by IP and emails them through Resend. The current site does not use it.
+If you ever want to switch the form back to a server-side POST:
+
+1. Create a [Resend](https://resend.com) account and API key with send permission.
+2. Set `RESEND_API_KEY`, `TO_EMAIL` (e.g. `vajradefend@gmail.com`) and `ALLOWED_ORIGIN`
+   (`https://vajradefend.onrender.com`) in Render > `vajradefend-contact` > Environment.
+   Use `FROM_EMAIL` with a verified domain once available; the default
+   `VajraDefend <onboarding@resend.dev>` only delivers to the Resend account owner.
+3. Redeploy (`render deploys create srv-dcr81snlk1mc738hnn10 --confirm`) and check
+   `https://vajradefend-contact.onrender.com/health` returns `"configured":true`.
+4. Update `site/script.js` to POST to the API again (`site/config.js` would then also
+   need the API URL). Earlier commits in git history contain the fetch-based version.
+
+Endpoints (optional service): `GET /` or `GET /health` -> status JSON; `POST /` -> JSON
+`{name, email, service, message, website}` -> `{"ok":true}` or `503` when not configured;
+`OPTIONS /` -> CORS preflight. Free web services sleep after 15 minutes idle and take up
+to a minute to wake.
 
 ## Still to fill in
 
-- Connect email delivery with the owner's own Resend account: set `RESEND_API_KEY`
-  and `TO_EMAIL`, and replace the test sender (`onboarding@resend.dev`) with an
-  address on a verified domain.
-- Add real contact details or extra pages when available. No contact address is
-  shown publicly on the site; the form emails the address in `TO_EMAIL`.
+- Add extra pages or more detail when available.
+- Keep the public inbox (`vajradefend@gmail.com`) monitored; every form submission is
+  sent from the visitor's own email app, so replies go directly to the visitor.
