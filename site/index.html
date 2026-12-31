@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VajraDefend | Cybersecurity and Digital Consulting</title>
+<meta name="description" content="VajraDefend provides penetration testing, cloud and network security, audits, incident response and dependable digital support.">
+<meta property="og:title" content="VajraDefend | Cybersecurity and Digital Consulting">
+<meta property="og:description" content="Secure. Protect. Fortify.">
+<meta property="og:image" content="assets/emblem.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="#top">VajraDefend</a>
+  <nav aria-label="Main">
+    <a href="#services">Services</a>
+    <a href="#approach">Approach</a>
+    <a href="#team">Team</a>
+    <a class="btn small" href="#contact">Get in touch</a>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="banner">
+      <img src="assets/emblem.jpg" width="1400" height="764" alt="VajraDefend emblem: a bronze vajra crackling with blue lightning on a circular shield">
+    </div>
+    <div class="hero-copy wrap">
+      <h1>Security you can rely on, and the digital support to keep you running.</h1>
+      <p class="lede">VajraDefend is a cybersecurity and digital consultancy. We find the weak points in your systems, fix them with you, and stay on hand for everything else technical.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Book a consultation</a>
+        <a class="link" href="#services">See what we do</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="services">
+    <h2>What we do</h2>
+    <dl class="services">
+      <div><dt>Penetration testing and VAPT</dt><dd>We test your web apps, APIs and networks the way an attacker would, then hand you a prioritised list of fixes.</dd></div>
+      <div><dt>Cloud and network security</dt><dd>Secure configuration, access control and monitoring for your cloud and office networks.</dd></div>
+      <div><dt>Audits and compliance</dt><dd>We review your controls against recognised standards and help you close the gaps.</dd></div>
+      <div><dt>Incident response and awareness</dt><dd>A clear plan for when something goes wrong, and training so your team spots trouble early.</dd></div>
+      <div><dt>Digital and IT support</dt><dd>Setup, maintenance and everyday technical help, so your tools just work.</dd></div>
+      <div><dt>Custom solutions</dt><dd>Have a need that is not listed? Tell us about it and we will scope it with you.</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap" id="approach">
+    <h2>How we work</h2>
+    <ol class="steps">
+      <li><h3>Understand</h3><p>We learn how your systems and your business run.</p></li>
+      <li><h3>Assess</h3><p>We test and review to find what is exposed.</p></li>
+      <li><h3>Fortify</h3><p>We fix the issues with you and verify each fix.</p></li>
+      <li><h3>Support</h3><p>We stay available for monitoring and questions.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="team">
+    <h2>The team</h2>
+    <div class="team">
+      <div><h3>Arnav Tiwari</h3><p>Founder</p></div>
+      <div><h3>Ananya Raizada</h3><p>Co-founder</p></div>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="contact">
+    <div>
+      <h2>Tell us what you need</h2>
+      <p class="lede">Describe your project or concern. We will reply by email.</p>
+    </div>
+    <form id="contact-form" novalidate>
+      <label>Name<input name="name" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Service
+        <select name="service">
+          <option>Penetration testing and VAPT</option>
+          <option>Cloud and network security</option>
+          <option>Audits and compliance</option>
+          <option>Incident response and awareness</option>
+          <option>Digital and IT support</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Message<textarea name="message" rows="5" required></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Send message</button>
+      <p id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <strong>VajraDefend</strong>
+    <span>Secure. Protect. Fortify.</span>
+  </div>
+</footer>
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

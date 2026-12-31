@@ -1,0 +1,48 @@
+# Render Blueprint for VajraDefend (static site + contact API).
+# The live services were created with the Render CLI; this file describes the
+# same setup so it can be recreated from the Render dashboard (New > Blueprint).
+services:
+  - type: web
+    name: vajradefend-contact
+    runtime: node
+    plan: free
+    region: oregon
+    repo: https://github.com/err0rgod/vajradefend
+    branch: main
+    rootDir: contact-api
+    buildCommand: npm install --omit=dev
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: RESEND_API_KEY
+        sync: false
+      - key: TO_EMAIL
+        value: nirbhay.bin@gmail.com
+      - key: FROM_EMAIL
+        value: VajraDefend <onboarding@resend.dev>
+      - key: ALLOWED_ORIGIN
+        value: https://vajradefend.onrender.com
+
+  - type: web
+    name: vajradefend
+    runtime: static
+    repo: https://github.com/err0rgod/vajradefend
+    branch: main
+    buildCommand: ""
+    staticPublishPath: ./site
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=86400
