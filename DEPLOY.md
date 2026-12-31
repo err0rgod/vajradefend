@@ -6,10 +6,10 @@ GitHub repo: <https://github.com/err0rgod/vajradefend> (branch `main`).
 
 ## Live services
 
-| Service | Type | URL | Root |
-| --- | --- | --- | --- |
-| `vajradefend` | Static Site | https://vajradefend.onrender.com | `site/` |
-| `vajradefend-contact` | Web Service (Node, free, oregon) | https://vajradefend-contact.onrender.com | `contact-api/` |
+| Service | Render ID | Type | URL | Root |
+| --- | --- | --- | --- | --- |
+| `vajradefend` | `srv-dcr81qp42hec73depcag` | Static Site | https://vajradefend.onrender.com | `site/` |
+| `vajradefend-contact` | `srv-dcr81snlk1mc738hnn10` | Web Service (Node, free, oregon) | https://vajradefend-contact.onrender.com | `contact-api/` |
 
 `site/config.js` points the form at the contact service:
 
@@ -62,9 +62,10 @@ field so it is awake by the time they press Send. Static sites never sleep.
 Push to `main`, or trigger a deploy manually:
 
 ```bash
-render deploys create srv-... --confirm
-render deploys list srv-...
-render logs --service srv-... --tail
+render deploys create srv-dcr81qp42hec73depcag --confirm   # static site
+render deploys create srv-dcr81snlk1mc738hnn10 --confirm   # contact API
+render deploys list srv-dcr81snlk1mc738hnn10
+render logs -r srv-dcr81snlk1mc738hnn10 --limit 50
 ```
 
 Find service IDs with `render services`. Useful checks:
@@ -83,7 +84,8 @@ or the Render CLI:
 # Static site
 render services create --name vajradefend --type static_site \
   --repo https://github.com/err0rgod/vajradefend --branch main \
-  --build-command "" --publish-directory site --confirm --output json
+  --build-command "echo VajraDefend static site - no build step needed" \
+  --publish-directory site --confirm --output json
 
 # Contact API
 render services create --name vajradefend-contact --type web_service \

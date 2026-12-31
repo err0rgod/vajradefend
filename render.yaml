@@ -28,7 +28,7 @@ services:
     runtime: static
     repo: https://github.com/err0rgod/vajradefend
     branch: main
-    buildCommand: ""
+    buildCommand: echo VajraDefend static site - no build step needed
     staticPublishPath: ./site
     headers:
       - path: /*
