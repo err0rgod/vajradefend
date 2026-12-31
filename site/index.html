@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VajraDefend | Cybersecurity and Digital Consulting</title>
 <meta name="description" content="VajraDefend provides penetration testing, cloud and network security, audits, incident response and dependable digital support.">
-<meta name="theme-color" content="#070b16">
+<meta name="theme-color" content="#f8fafc">
 <meta property="og:title" content="VajraDefend | Cybersecurity and Digital Consulting">
 <meta property="og:description" content="Secure. Protect. Fortify.">
 <meta property="og:image" content="assets/emblem.jpg">
@@ -13,29 +13,34 @@
 <link rel="preload" as="image" href="assets/emblem.jpg" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header" id="site-header">
-  <div class="nav-bar">
+  <div class="container nav-bar">
     <a class="brand" href="#top" aria-label="VajraDefend home">
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <path d="M16 2.6 5.6 6.9v8.3c0 6.4 4.3 11.4 10.4 14.2 6.1-2.8 10.4-7.8 10.4-14.2V6.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M17.6 7.6 11 18.2h4.4l-1 6.4L21 14h-4.4Z" fill="#4cc3ff"/>
+        <rect width="32" height="32" rx="8" fill="#4f46e5"/>
+        <path d="M16 6.4 9 9.1v5.4c0 4.1 2.8 7.3 7 9 4.2-1.7 7-4.9 7-9V9.1Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M17.1 9.5 12.4 17h3.3l-.7 4.7 4.7-7.5h-3.3Z" fill="#c7d2fe"/>
       </svg>
-      <span>VajraDefend</span>
+      <span class="brand-text">
+        <span class="brand-name">Vajra<span>Defend</span></span>
+        <span class="brand-tag">Secure. Protect. Fortify.</span>
+      </span>
     </a>
 
     <nav class="nav-links" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#approach">Approach</a>
       <a href="#team">Team</a>
+      <a href="#contact">Contact</a>
     </nav>
 
-    <a class="btn btn-sm nav-cta" href="#contact">Get in touch</a>
+    <a class="btn btn-primary btn-sm nav-cta" href="#contact">Get in touch</a>
 
     <details class="nav-mobile">
       <summary aria-label="Open navigation menu">
@@ -45,7 +50,8 @@
         <a href="#services">Services</a>
         <a href="#approach">Approach</a>
         <a href="#team">Team</a>
-        <a class="btn btn-sm" href="#contact">Get in touch</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary btn-sm" href="#contact">Get in touch</a>
       </nav>
     </details>
   </div>
@@ -53,224 +59,310 @@
 
 <main id="main">
   <section class="hero" id="top">
-    <div class="hero-art">
-      <img class="hero-emblem" src="assets/emblem.jpg" width="1400" height="764" alt="VajraDefend emblem: a bronze vajra crackling with blue lightning on a circular shield" fetchpriority="high">
-    </div>
-    <div class="hero-copy">
-      <p class="eyebrow">Cybersecurity &amp; digital consulting</p>
-      <h1>Security you can rely on.<span>Digital support to keep you running.</span></h1>
-      <p class="lede">VajraDefend is a cybersecurity and digital consultancy. We find the weak points in your systems, fix them with you, and stay on hand for everything else technical.</p>
-      <div class="actions">
-        <a class="btn" href="#contact">Book a consultation
+    <div class="container hero-inner">
+      <span class="badge fade-up">Cybersecurity &amp; Digital Consulting</span>
+      <h1 class="fade-up delay-1">Security you can rely on.<span>Digital support to keep you running.</span></h1>
+      <p class="hero-lede fade-up delay-2">VajraDefend is a cybersecurity and digital consultancy. We find the weak points in your systems, fix them with you, and stay on hand for everything else technical.</p>
+      <div class="hero-actions fade-up delay-3">
+        <a class="btn btn-primary btn-lg" href="#contact">Book a consultation
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a class="btn btn-ghost" href="#services">See what we do</a>
+        <a class="btn btn-outline btn-lg" href="#services">Explore services</a>
       </div>
-      <ul class="hero-tags" aria-label="Core capabilities">
-        <li>Pen testing &amp; VAPT</li>
-        <li>Cloud security</li>
-        <li>Audits &amp; compliance</li>
-        <li>Incident response</li>
-        <li>IT support</li>
-      </ul>
+
+      <div class="hero-widget fade-up delay-4">
+        <div class="widget-frame">
+          <img src="assets/emblem.jpg" width="1400" height="764" alt="VajraDefend emblem: a bronze vajra crackling with blue lightning on a circular shield" fetchpriority="high">
+          <span class="widget-chip chip-a"><i class="dot"></i>Pen testing &amp; VAPT</span>
+          <span class="widget-chip chip-b"><i class="dot"></i>Cloud &amp; network security</span>
+          <span class="widget-chip chip-c"><i class="dot"></i>Audits &amp; compliance</span>
+        </div>
+        <div class="widget-strip">
+          <div class="widget-item">
+            <span class="wi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+            <span>Web, API &amp; network testing</span>
+          </div>
+          <div class="widget-item">
+            <span class="wi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3" rx="1"/><path d="m8.7 13.2 2.2 2.2 4.4-4.6"/></svg></span>
+            <span>Prioritised, practical fixes</span>
+          </div>
+          <div class="widget-item">
+            <span class="wi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.2c0 4.3 2.9 7.8 7 8.8 4.1-1 7-4.5 7-8.8V6Z"/><path d="m9 12.2 2.2 2.2 4-4.2"/></svg></span>
+            <span>Support after the review</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="wrap" id="services">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Services</p>
-      <h2>What we do</h2>
-      <p class="section-sub">From finding the gaps to keeping things running, we cover the security and technology work that keeps a business safe.</p>
-    </div>
-    <div class="services-grid">
-      <article class="service-card" data-reveal>
-        <div class="card-top">
+  <section class="section section-white" id="services">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Services</p>
+        <h2>What we do</h2>
+        <p class="section-sub">From finding the gaps to keeping things running, we cover the security and technology work that keeps a business safe.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card card-feature" data-reveal>
+          <span class="card-ribbon">Flagship service</span>
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
           </span>
-          <span class="card-index" aria-hidden="true">01</span>
-        </div>
-        <h3>Penetration testing and VAPT</h3>
-        <p>We test your web apps, APIs and networks the way an attacker would, then hand you a prioritised list of fixes.</p>
-      </article>
+          <h3>Penetration testing &amp; VAPT</h3>
+          <p>We test your web apps, APIs and networks the way an attacker would, then hand you a prioritised list of fixes.</p>
+          <div class="scan" aria-hidden="true">
+            <div class="scan-head">
+              <span class="scan-dots"><b></b><b></b><b></b></span>
+              <span class="scan-title">vajradefend / assessment</span>
+              <span class="scan-status"><i></i>testing</span>
+            </div>
+            <div class="scan-rows">
+              <div class="scan-row"><span class="k">Scope</span><span class="v">web · api · network</span></div>
+              <div class="scan-row"><span class="k">Lens</span><span class="v">attacker's perspective</span></div>
+              <div class="scan-row"><span class="k">Output</span><span class="v">prioritised fixes</span></div>
+            </div>
+            <div class="sev">
+              <span class="crit"><i></i>Critical</span>
+              <span class="high"><i></i>High</span>
+              <span class="med"><i></i>Medium</span>
+              <span class="low"><i></i>Low</span>
+            </div>
+            <span class="scanline"></span>
+          </div>
+        </article>
 
-      <article class="service-card" data-reveal style="--delay:70ms">
-        <div class="card-top">
+        <article class="card card-cloud" data-reveal style="--delay:100ms">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M17.5 18.5H7a4.5 4.5 0 0 1-.8-8.93 6.5 6.5 0 0 1 12.42 1.76A3.75 3.75 0 0 1 17.5 18.5Z"/><rect x="9.9" y="12.3" width="4.2" height="3.5" rx="0.9" stroke-width="1.5"/><path d="M10.9 12.3v-1a1.1 1.1 0 0 1 2.2 0v1" stroke-width="1.5"/></svg>
           </span>
-          <span class="card-index" aria-hidden="true">02</span>
-        </div>
-        <h3>Cloud and network security</h3>
-        <p>Secure configuration, access control and monitoring for your cloud and office networks.</p>
-      </article>
+          <h3>Cloud and network security</h3>
+          <p>Secure configuration, access control and monitoring for your cloud and office networks.</p>
+          <div class="net" aria-hidden="true">
+            <svg viewBox="0 0 340 110" fill="none">
+              <path class="net-line" d="M54 55H126" stroke="#c7d2fe" stroke-width="1.6" stroke-dasharray="4 6"/>
+              <path class="net-line" d="M214 55 284 27" stroke="#c7d2fe" stroke-width="1.6" stroke-dasharray="4 6"/>
+              <path class="net-line" d="M214 55 284 83" stroke="#c7d2fe" stroke-width="1.6" stroke-dasharray="4 6"/>
+              <circle cx="40" cy="55" r="10" stroke="#818cf8" stroke-width="1.6" fill="#eef2ff"/>
+              <circle cx="40" cy="55" r="3" fill="#4f46e5"/>
+              <rect x="128" y="31" width="84" height="48" rx="14" stroke="#c7d2fe" stroke-width="1.6" fill="#eef2ff"/>
+              <g transform="translate(153 34.6) scale(1.7)">
+                <path d="M17.5 18.5H7a4.5 4.5 0 0 1-.8-8.93 6.5 6.5 0 0 1 12.42 1.76A3.75 3.75 0 0 1 17.5 18.5Z" stroke="#4f46e5" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <circle cx="292" cy="24" r="8" stroke="#818cf8" stroke-width="1.6" fill="#eef2ff"/>
+              <circle cx="292" cy="24" r="2.5" fill="#4f46e5"/>
+              <circle cx="292" cy="86" r="8" stroke="#818cf8" stroke-width="1.6" fill="#eef2ff"/>
+              <circle cx="292" cy="86" r="2.5" fill="#4f46e5"/>
+            </svg>
+          </div>
+          <ul class="card-tags"><li>Configuration</li><li>Access control</li><li>Monitoring</li></ul>
+        </article>
 
-      <article class="service-card" data-reveal style="--delay:140ms">
-        <div class="card-top">
+        <article class="card card-audits" data-reveal>
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2.5" width="6" height="3" rx="1"/><path d="m8.7 13.2 2.2 2.2 4.4-4.6"/></svg>
           </span>
-          <span class="card-index" aria-hidden="true">03</span>
-        </div>
-        <h3>Audits and compliance</h3>
-        <p>We review your controls against recognised standards and help you close the gaps.</p>
-      </article>
+          <h3>Audits and compliance</h3>
+          <p>We review your controls against recognised standards and help you close the gaps.</p>
+          <ul class="card-tags"><li>Controls</li><li>Standards</li><li>Gap fixes</li></ul>
+        </article>
 
-      <article class="service-card" data-reveal>
-        <div class="card-top">
+        <article class="card card-incident" data-reveal style="--delay:80ms">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 3 5 6v5.2c0 4.3 2.9 7.8 7 8.8 4.1-1 7-4.5 7-8.8V6Z"/><path d="M12 8v4.2"/><circle cx="12" cy="15.4" r=".8" fill="currentColor" stroke="none"/></svg>
           </span>
-          <span class="card-index" aria-hidden="true">04</span>
-        </div>
-        <h3>Incident response and awareness</h3>
-        <p>A clear plan for when something goes wrong, and training so your team spots trouble early.</p>
-      </article>
+          <h3>Incident response and awareness</h3>
+          <p>A clear plan for when something goes wrong, and training so your team spots trouble early.</p>
+          <ul class="card-tags"><li>Playbooks</li><li>Response</li><li>Training</li></ul>
+        </article>
 
-      <article class="service-card" data-reveal style="--delay:70ms">
-        <div class="card-top">
+        <article class="card card-it" data-reveal style="--delay:160ms">
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M6.5 11.5h2.1l1.4-2.8 2.4 5 1.5-2.2h3.6"/></svg>
           </span>
-          <span class="card-index" aria-hidden="true">05</span>
-        </div>
-        <h3>Digital and IT support</h3>
-        <p>Setup, maintenance and everyday technical help, so your tools just work.</p>
-      </article>
+          <h3>Digital and IT support</h3>
+          <p>Setup, maintenance and everyday technical help, so your tools just work.</p>
+          <ul class="card-tags"><li>Setup</li><li>Maintenance</li><li>Help</li></ul>
+        </article>
 
-      <article class="service-card" data-reveal style="--delay:140ms">
-        <div class="card-top">
+        <article class="card card-wide" data-reveal>
           <span class="card-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 3.5 13.9 9.1 19.5 11l-5.6 1.9L12 18.5l-1.9-5.6L4.5 11l5.6-1.9Z"/><path d="M19 16.5v3M17.5 18h3"/></svg>
           </span>
-          <span class="card-index" aria-hidden="true">06</span>
-        </div>
-        <h3>Custom solutions</h3>
-        <p>Have a need that is not listed? Tell us about it and we will scope it with you.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="wrap" id="approach">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Approach</p>
-      <h2>How we work</h2>
-      <p class="section-sub">A simple, four-step engagement that moves from understanding your setup to keeping it protected.</p>
-    </div>
-    <ol class="steps">
-      <li class="step" data-reveal>
-        <span class="step-num" aria-hidden="true">01</span>
-        <h3>Understand</h3>
-        <p>We learn how your systems and your business run.</p>
-      </li>
-      <li class="step" data-reveal style="--delay:70ms">
-        <span class="step-num" aria-hidden="true">02</span>
-        <h3>Assess</h3>
-        <p>We test and review to find what is exposed.</p>
-      </li>
-      <li class="step" data-reveal style="--delay:140ms">
-        <span class="step-num" aria-hidden="true">03</span>
-        <h3>Fortify</h3>
-        <p>We fix the issues with you and verify each fix.</p>
-      </li>
-      <li class="step" data-reveal style="--delay:210ms">
-        <span class="step-num" aria-hidden="true">04</span>
-        <h3>Support</h3>
-        <p>We stay available for monitoring and questions.</p>
-      </li>
-    </ol>
-  </section>
-
-  <section class="wrap" id="team">
-    <div class="section-head" data-reveal>
-      <p class="eyebrow">Team</p>
-      <h2>The team</h2>
-      <p class="section-sub">You deal directly with the people doing the work, from the first conversation to the final review.</p>
-    </div>
-    <div class="team-grid">
-      <article class="team-card" data-reveal>
-        <div class="avatar" aria-hidden="true">AT</div>
-        <div>
-          <h3>Arnav Tiwari</h3>
-          <p class="role">Founder</p>
-        </div>
-      </article>
-      <article class="team-card" data-reveal style="--delay:80ms">
-        <div class="avatar" aria-hidden="true">AR</div>
-        <div>
-          <h3>Ananya Raizada</h3>
-          <p class="role">Co-founder</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="wrap contact" id="contact">
-    <div class="contact-intro" data-reveal>
-      <p class="eyebrow">Contact</p>
-      <h2>Tell us what you need</h2>
-      <p class="lede">Describe your project or concern. We will reply by email.</p>
-      <ul class="contact-points">
-        <li>What you would like tested, reviewed or supported</li>
-        <li>Any timeline, deadline or compliance driver</li>
-        <li>Anything you have already noticed or had flagged</li>
-      </ul>
-    </div>
-    <form id="contact-form" class="contact-form" novalidate data-reveal style="--delay:100ms">
-      <div class="field-row">
-        <label>Name<input name="name" autocomplete="name" placeholder="Your name" required></label>
-        <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@company.com" required></label>
+          <div class="wide-copy">
+            <h3>Custom solutions</h3>
+            <p>Have a need that is not listed? Tell us about it and we will scope it with you.</p>
+          </div>
+          <a class="btn btn-outline btn-sm" href="#contact">Talk to us
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </article>
       </div>
-      <label>Service
-        <select name="service">
-          <option>Penetration testing and VAPT</option>
-          <option>Cloud and network security</option>
-          <option>Audits and compliance</option>
-          <option>Incident response and awareness</option>
-          <option>Digital and IT support</option>
-          <option>Something else</option>
-        </select>
-      </label>
-      <label>Message<textarea name="message" rows="5" placeholder="Briefly describe your project or concern" required></textarea></label>
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn btn-block" type="submit"><span class="btn-label">Send message</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-      <p id="form-status" role="status" aria-live="polite"></p>
-      <p class="form-note">We only use these details to reply to your enquiry.</p>
-    </form>
+    </div>
+  </section>
+
+  <section class="section" id="approach">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Approach</p>
+        <h2>How we work</h2>
+        <p class="section-sub">A simple, four-step engagement that moves from understanding your setup to keeping it protected.</p>
+      </div>
+      <ol class="steps">
+        <li class="step-card" data-reveal>
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3>Understand</h3>
+          <p>We learn how your systems and your business run.</p>
+        </li>
+        <li class="step-card" data-reveal style="--delay:80ms">
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3>Assess</h3>
+          <p>We test and review to find what is exposed.</p>
+        </li>
+        <li class="step-card" data-reveal style="--delay:160ms">
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3>Fortify</h3>
+          <p>We fix the issues with you and verify each fix.</p>
+        </li>
+        <li class="step-card" data-reveal style="--delay:240ms">
+          <span class="step-num" aria-hidden="true">04</span>
+          <h3>Support</h3>
+          <p>We stay available for monitoring and questions.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-white" id="team">
+    <div class="container container-narrow">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Team</p>
+        <h2>The team</h2>
+        <p class="section-sub">You deal directly with the people doing the work, from the first conversation to the final review.</p>
+      </div>
+      <div class="team-grid">
+        <article class="team-card" data-reveal>
+          <div class="avatar" aria-hidden="true">AT</div>
+          <div class="team-info">
+            <h3>Arnav Tiwari</h3>
+            <p class="role">Founder</p>
+          </div>
+        </article>
+        <article class="team-card" data-reveal style="--delay:90ms">
+          <div class="avatar avatar-alt" aria-hidden="true">AR</div>
+          <div class="team-info">
+            <h3>Ananya Raizada</h3>
+            <p class="role">Co-founder</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-copy" data-reveal>
+        <p class="kicker">Contact</p>
+        <h2>Tell us what you need</h2>
+        <p class="section-sub left">Describe your project or concern. We will reply by email.</p>
+        <div class="next-panel">
+          <h3>What happens next</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.2"/></svg><span>Tell us what you need and anything you have already noticed.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.2"/></svg><span>We reply by email to understand the scope.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.6 2.6 5-5.2"/></svg><span>We agree on a clear plan and next steps.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <form id="contact-form" class="contact-form" novalidate data-reveal style="--delay:100ms">
+        <h3 class="form-title">Send us a message</h3>
+        <div class="field-row">
+          <div class="field">
+            <label for="cf-name">Name</label>
+            <input id="cf-name" name="name" autocomplete="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="cf-email">Email</label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="cf-service">Service</label>
+          <select id="cf-service" name="service">
+            <option>Penetration testing and VAPT</option>
+            <option>Cloud and network security</option>
+            <option>Audits and compliance</option>
+            <option>Incident response and awareness</option>
+            <option>Digital and IT support</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" placeholder="Briefly describe your project or concern" required></textarea>
+        </div>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-primary btn-block" type="submit"><span class="btn-label">Send message</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+        <p class="form-note">We only use these details to reply to your enquiry.</p>
+      </form>
+    </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="wrap footer-grid">
+  <div class="container footer-grid">
     <div class="footer-brand">
       <a class="brand" href="#top" aria-label="VajraDefend home">
         <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <path d="M16 2.6 5.6 6.9v8.3c0 6.4 4.3 11.4 10.4 14.2 6.1-2.8 10.4-7.8 10.4-14.2V6.9Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M17.6 7.6 11 18.2h4.4l-1 6.4L21 14h-4.4Z" fill="#4cc3ff"/>
+          <rect width="32" height="32" rx="8" fill="#4f46e5"/>
+          <path d="M16 6.4 9 9.1v5.4c0 4.1 2.8 7.3 7 9 4.2-1.7 7-4.9 7-9V9.1Z" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M17.1 9.5 12.4 17h3.3l-.7 4.7 4.7-7.5h-3.3Z" fill="#c7d2fe"/>
         </svg>
-        <span>VajraDefend</span>
+        <span class="brand-text">
+          <span class="brand-name">Vajra<span>Defend</span></span>
+          <span class="brand-tag">Secure. Protect. Fortify.</span>
+        </span>
       </a>
-      <p>Secure. Protect. Fortify.</p>
-      <p class="footer-note">Cybersecurity and digital consulting for businesses that need to stay secure and keep running.</p>
+      <p class="footer-about">Cybersecurity and digital consulting for businesses that need to stay secure, fix what matters and keep running.</p>
     </div>
     <div class="footer-col">
-      <h4>Explore</h4>
+      <p class="footer-heading">Explore</p>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Services</p>
+      <ul>
+        <li><a href="#services">Penetration testing &amp; VAPT</a></li>
+        <li><a href="#services">Cloud &amp; network security</a></li>
+        <li><a href="#services">Audits &amp; compliance</a></li>
+        <li><a href="#services">Incident response</a></li>
+        <li><a href="#services">Digital &amp; IT support</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Get started</p>
+      <p>Tell us what you need and we will reply by email.</p>
+      <a class="footer-link" href="#contact">Book a consultation <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 VajraDefend. All rights reserved.</span>
+    <span class="footer-bottom-links">
       <a href="#services">Services</a>
       <a href="#approach">Approach</a>
       <a href="#team">Team</a>
       <a href="#contact">Contact</a>
-    </div>
-    <div class="footer-col">
-      <h4>Get started</h4>
-      <p>Tell us what you need and we will reply by email.</p>
-      <a class="footer-link" href="#contact">Book a consultation &rarr;</a>
-    </div>
-  </div>
-  <div class="wrap footer-bottom">
-    <span>&copy; 2026 VajraDefend</span>
-    <span>Cybersecurity &amp; digital consulting</span>
+      <a href="#top">Back to top &uarr;</a>
+    </span>
   </div>
 </footer>
 
